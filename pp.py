@@ -3,8 +3,6 @@ from flask_mail import Mail, Message
 import sqlite3
 import re
 import os
-import sys
-import io
 import random
 import time
 from datetime import datetime, timedelta
@@ -12,10 +10,6 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 from functools import wraps
 
-
-# ========== إصلاح الترميز للويندوز ==========
-if sys.platform == 'win32':
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 app = Flask(__name__)
 app.secret_key = "my_super_secret_key_2026_flask"
@@ -486,7 +480,7 @@ def admin_delete_user(user_id):
 def admin_courses():
     db = get_db()
     courses = db.execute("SELECT * FROM courses ORDER BY id").fetchall()
-    return render_template('admin_coursess.html', courses=courses)
+    return render_template('admin_courses.html', courses=courses)
 
 @app.route('/admin/courses/add', methods=['GET', 'POST'])
 @admin_required
@@ -573,11 +567,6 @@ def admin_a2a():
 
 if __name__ == "__main__":
     app.run(debug=True)
-
-
-
-
-
 
 
 
